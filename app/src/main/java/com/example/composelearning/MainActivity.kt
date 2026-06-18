@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -42,8 +43,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val painter = painterResource(id = R.drawable.user)
-            val name = "Dennis Musyoka"
-            val location = "Kuala Lumpur, Malaysia"
+            val name = "Nezha"
+            val location = "Zhengzhou, China"
             val appName = "AgoraMeet"
             val painter2 = painterResource(id = R.drawable.plus)
             val painter3 = painterResource(id = R.drawable.heart)
@@ -64,10 +65,11 @@ class MainActivity : ComponentActivity() {
                     )
                 }
 
-                item {
-                    Box(modifier = Modifier
-                        .fillMaxWidth(1f)
-                        .padding(30.dp)
+                items(7) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(1f)
+                            .padding(30.dp)
 
                     ) {
                         InstagramHead(
@@ -76,16 +78,12 @@ class MainActivity : ComponentActivity() {
                             location = location,
                         )
                     }
-                }
 
-                item {
                     InstagramPost(
                         painter = painter
                     )
-                }
 
-                item {
-                    val images = listOf< Painter>(
+                    val images = listOf<Painter>(
                         painterResource(R.drawable.heart),
                         painterResource(R.drawable.chat),
                         painterResource(R.drawable.send),
@@ -93,9 +91,20 @@ class MainActivity : ComponentActivity() {
                     )
 
                     InstagramResponse(images)
-                }
 
+                }
             }
+
+                val images2 = listOf<Painter>(
+                    painterResource(R.drawable.home),
+                    painterResource(R.drawable.reel),
+                    painterResource(R.drawable.message),
+                    painterResource(R.drawable.search),
+                    painterResource(R.drawable.profile),
+                )
+
+            InstagramFooter(images2)
+
         }
 
     }
@@ -198,7 +207,7 @@ fun InstagramHead(
             contentDescription = userName,
             contentScale = ContentScale.Crop,
             modifier = Modifier
-                .size(60.dp)
+                .size(50.dp)
                 .clip(CircleShape)
 
         )
@@ -252,6 +261,30 @@ fun InstagramResponse(
                 modifier = Modifier
                     .height(20.dp)
                     .padding(horizontal = 5.dp, vertical = 0.dp)
+            )
+        }
+    }
+}
+
+@Composable
+fun InstagramFooter (
+    images: List<Painter>
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .fillMaxHeight()
+            .height(60.dp)
+            .padding(horizontal = 27.dp, vertical = 3.dp),
+        horizontalArrangement = Arrangement.spacedBy(50.dp),
+        verticalAlignment = Alignment.Bottom
+    ) {
+        images.forEach { painter ->
+            Image(
+                painter = painter,
+                contentDescription = null,
+                modifier = Modifier
+                    .height(20.dp)
             )
         }
     }
